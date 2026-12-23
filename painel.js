@@ -1,4 +1,4 @@
-/* Tô Subindo — painel. ADMIN cuida de usuários; SUPREME também muda os sites e o aviso. Quem confere é a planilha. */
+/* Estuda e Vai — painel. ADMIN cuida de usuários; SUPREME também muda os sites e o aviso. Quem confere é a planilha. */
 'use strict';
 {
   const box = $('#pn'), CH = 'tosubindo_sessao'; let s = null, D = null;

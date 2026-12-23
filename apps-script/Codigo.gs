@@ -1,5 +1,5 @@
 /**
- * Tô Subindo — Apps Script da planilha
+ * Estuda e Vai — Apps Script da planilha
  * Menu EXECUTAR: só a função "executar" (as outras terminam com _).
  * doGet e doPost precisam ter esse nome para o app da web funcionar.
  * As senhas são digitadas direto na aba KEY. Nunca escreva senha neste código: o repositório é público.

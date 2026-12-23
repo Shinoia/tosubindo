@@ -1,4 +1,4 @@
-/* Tô Subindo — caminhos entre os 4 sites */
+/* Estuda e Vai — caminhos entre os 4 sites */
 'use strict';
 {
   const G = 'https://bateugabarito.com.br/', N = 'https://nobusao.com.br/';
