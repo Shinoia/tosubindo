@@ -23,7 +23,7 @@
       ['nobusao', 'Escolha o idioma e estude um pouco por dia.', 'Escolher o idioma'],
       ['contratado', 'Coloque o idioma e o seu nível no currículo.', 'Atualizar o currículo']]],
   ];
-  const site = (id) => $(`.degrau[data-id="${id}"]`);
+  const site = (id) => $(`a[data-id="${id}"]`); // degraus e menu de baixo
   let atual = 0;
   function desenha() {
     $('#metas').innerHTML = METAS.map((m, i) => `<button type="button" data-i="${i}" aria-pressed="${i === atual}">${m[0]}</button>`).join('');
