@@ -18,4 +18,4 @@ HUB que liga Volta aos Estudos, Bateu Gabarito, Nobusão e Tô Contratado.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0004-0001
+Versão: 0005-0001
