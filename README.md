@@ -9,7 +9,7 @@ HUB que liga Volta aos Estudos, Bateu Gabarito, Nobusão e Currículo DEZ.
 | `painel.html`, `painel.js` | Login da equipe |
 | `comum.js` | Versão e `API_URL` |
 | `apps-script/Codigo.gs` | Script da planilha |
-| `og-imagem-3.jpg` | Imagem ao enviar o link |
+| `og-logo.jpg` | Imagem ao enviar o link |
 
 ## Ligar à planilha
 
@@ -18,4 +18,4 @@ HUB que liga Volta aos Estudos, Bateu Gabarito, Nobusão e Currículo DEZ.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0007-0001
+Versão: 0008-0001
