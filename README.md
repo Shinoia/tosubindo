@@ -1,6 +1,6 @@
 # Estuda e Vai
 
-HUB que liga Volta aos Estudos, Bateu Gabarito, Nobusão e Currículo DEZ.
+HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 
 | Arquivo | O que faz |
 |---|---|
@@ -10,7 +10,7 @@ HUB que liga Volta aos Estudos, Bateu Gabarito, Nobusão e Currículo DEZ.
 | `painel.html`, `painel.js` | Login da equipe |
 | `comum.js` | Versão e `API_URL` |
 | `apps-script/Codigo.gs` | Script da planilha |
-| `og-logo.jpg` | Imagem ao enviar o link |
+| `og-logo-2.jpg` | Imagem ao enviar o link |
 
 ## Ligar à planilha
 
@@ -19,4 +19,4 @@ HUB que liga Volta aos Estudos, Bateu Gabarito, Nobusão e Currículo DEZ.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0009-0001
+Versão: 0010-0001
