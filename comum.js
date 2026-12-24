@@ -2,7 +2,7 @@
 'use strict';
 // Cole aqui a URL do app da web do Apps Script (termina em /exec). Vazio = o site funciona com os textos do index.html.
 const API_URL = 'https://script.google.com/macros/s/AKfycbxcN0sH6IUVhfMzvDE4_c5l0xKww_cpsIOqAyrruzUzvbE6OHnQixDCsWig4y9lzNWGkA/exec';
-const VERSAO_SITE = '0016';
+const VERSAO_SITE = '0017';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 async function api(d) {
