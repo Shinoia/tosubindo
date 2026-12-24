@@ -48,7 +48,8 @@ footer{padding:26px 0;font-size:1rem}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
 /* menu abaixo da escada */
 .mais{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:4px}
-.mais a{text-decoration:none;padding:14px 24px 16px}
+.mais a{text-decoration:none;padding:16px;display:flex;align-items:center;gap:14px}
+.mais img{width:73px;height:70px;flex:none}
 .mais h2{font-size:1.3rem;font-weight:700}
 .mais p{margin:4px 0 0;font-size:1rem;line-height:1.35}
 .mais a:hover h2{text-decoration:underline;text-underline-offset:4px}
@@ -80,7 +81,8 @@ details{background:#fff;padding:12px 16px;margin:8px 0}summary{cursor:pointer;fo
 .degrau h2{margin:0 0 4px;font-size:1.5rem}.degrau p{margin:0 0 10px}.degrau b{justify-self:start}
 .logo{font-size:1.3rem}.volta{margin-right:48px}.gabarito{margin-right:32px}.nobusao{margin-right:16px}
 .baixo{padding:44px 0}
-.mais{grid-template-columns:1fr 1fr;padding-top:20px}.mais a{padding:14px 16px}
+.mais{padding-top:20px}
 .ficha{grid-template-columns:1fr}.placa{display:flex;align-items:center;gap:14px;padding:14px 20px}.placa h2{margin:0}.ficha>div{padding:16px 20px}
 }
-@media(max-width:420px){.mais h2{font-size:1.15rem}}
+@media(max-width:1250px){.mais{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.mais{grid-template-columns:1fr}}
