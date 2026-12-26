@@ -4,7 +4,7 @@
  * doGet e doPost precisam ter esse nome para o app da web funcionar.
  * As senhas são digitadas direto na aba KEY. Nunca escreva senha neste código: o repositório é público.
  */
-const VERSAO_PLANILHA = '0001';
+const VERSAO_PLANILHA = '0002';
 const PRIMEIRA_USER = 21; // logins USER ficam abaixo da linha 20
 const PERFIS = ['SUPREME', 'ADMIN', 'USER'];
 const ABAS = {
@@ -22,7 +22,10 @@ function executar() {
   Object.keys(ABAS).forEach((nome) => {
     const sh = aba_(ss, nome);
     if (nome === 'KEY' && sh.getLastRow() < 2) sh.getRange(2, 1, 2, 5).setValues([['TÉCNICA', '', 'SUPREME', '', agora_()], ['shino', '', 'ADMIN', '', agora_()]]);
-    if (nome === 'KEY') sh.getRange(2, 1, sh.getMaxRows() - 1, 6).setNumberFormat('@');
+    if (nome === 'KEY') {
+      sh.getRange(2, 1, sh.getMaxRows() - 1, 6).setNumberFormat('@');
+      const t = LockService.getScriptLock(); t.waitLock(20000); try { fechaTodas_(sh, 2); } finally { t.releaseLock(); }
+    }
     estilo_(sh.getRange(1, 1, Math.max(2, sh.getLastRow()), ABAS[nome].length), false);
     estilo_(sh.getRange(1, 1, 1, ABAS[nome].length), true);
   });
@@ -72,8 +75,9 @@ function doPost(e) {
 function login_(ss, d) {
   const sh = aba_(ss, 'KEY'), u = limpo_(d.usuario), c = CacheService.getScriptCache(), k = 'erro_' + u.slice(0, 40);
   if (Number(c.get(k) || 0) >= 5) return { ok: false, erro: 'Muitos erros. Espere 15 minutos.' };
+  fechaTodas_(sh, 2);
   const L = linhas_(sh, 3), i = L.findIndex((r) => r[0] && limpo_(r[0]) === u);
-  if (i < 0 || !L[i][1] || String(d.senha || '') !== L[i][1] || PERFIS.indexOf(L[i][2]) < 0) { c.put(k, String(Number(c.get(k) || 0) + 1), 900); return { ok: false, erro: 'Usuário ou senha errados.' }; }
+  if (i < 0 || !senhaCerta_(L[i][1], d.senha) || PERFIS.indexOf(L[i][2]) < 0) { c.put(k, String(Number(c.get(k) || 0) + 1), 900); return { ok: false, erro: 'Usuário ou senha errados.' }; }
   c.remove(k);
   const token = Utilities.getUuid() + Utilities.getUuid();
   c.put('t_' + token, JSON.stringify({ usuario: L[i][0], em: Date.now() }), 21600);
@@ -129,12 +133,12 @@ function usuario_(ss, x, s) {
     const lin = Math.max(PRIMEIRA_USER, sh.getLastRow() + 1);
     if (lin > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 20);
     const rg = sh.getRange(lin, 1, 1, 6); estilo_(rg, false);
-    rg.setNumberFormat('@').setValues([[nome, senha, x.perfil, texto_(x.celular, 20), agora_(), '']]);
+    rg.setNumberFormat('@').setValues([[nome, fecha_(senha), x.perfil, texto_(x.celular, 20), agora_(), '']]);
     log_(ss, 'Planilha', 'Usuário novo criado pelo painel'); return { ok: true };
   }
   if (i < 0 || !podeMexer_(s, L[i][2])) return { ok: false, erro: 'Usuário não encontrado.' };
   sh.getRange(i + 2, 3, 1, 2).setNumberFormat('@').setValues([[x.perfil, texto_(x.celular, 20)]]);
-  if (senha) { sh.getRange(i + 2, 2).setNumberFormat('@').setValue(senha); CacheService.getScriptCache().put('troca_' + limpo_(L[i][0]), String(Date.now()), 21600); }
+  if (senha) { sh.getRange(i + 2, 2).setNumberFormat('@').setValue(fecha_(senha)); CacheService.getScriptCache().put('troca_' + limpo_(L[i][0]), String(Date.now()), 21600); }
   log_(ss, 'Planilha', 'Usuário alterado pelo painel'); return { ok: true };
 }
 /** O próprio usuário troca a senha: confere a atual, grava na KEY e derruba as outras entradas dele. */
@@ -142,12 +146,48 @@ function trocaSenha_(ss, token, x, s) {
   const c = CacheService.getScriptCache(), k = 'erroSenha_' + limpo_(s.usuario), sh = aba_(ss, 'KEY');
   if (Number(c.get(k) || 0) >= 5) return { ok: false, erro: 'Muitos erros. Espere 15 minutos.' };
   const L = linhas_(sh, 2), i = L.findIndex((r) => r[0] === s.usuario), nova = String(x.nova || '');
-  if (i < 0 || String(x.atual || '') !== L[i][1]) { c.put(k, String(Number(c.get(k) || 0) + 1), 900); return { ok: false, erro: 'A senha atual está errada.' }; }
+  if (i < 0 || !senhaCerta_(L[i][1], x.atual)) { c.put(k, String(Number(c.get(k) || 0) + 1), 900); return { ok: false, erro: 'A senha atual está errada.' }; }
   const e = senhaRuim_(nova); if (e) return { ok: false, erro: e };
   c.remove(k);
-  sh.getRange(i + 2, 2).setNumberFormat('@').setValue(nova);
+  sh.getRange(i + 2, 2).setNumberFormat('@').setValue(fecha_(nova));
   const agora = Date.now();
   c.put('troca_' + limpo_(s.usuario), String(agora), 21600);
   c.put('t_' + token, JSON.stringify({ usuario: s.usuario, em: agora }), 21600); // quem trocou continua dentro
   log_(ss, 'Planilha', 'Senha trocada pelo próprio usuário'); return { ok: true };
+}
+
+// ================= SENHAS EMBARALHADAS =================
+/* Na planilha a senha fica assim: ##sal.código##. Ninguém consegue ler, nem quem abre a planilha.
+   Digitou uma senha nova na KEY? Ela é embaralhada no próximo login de qualquer pessoa ou ao rodar o menu Executar.
+   A propriedade SEGREDO_SENHA (Configurações do projeto) faz parte do código: se for apagada, todas as senhas param de valer. */
+function segredoSenha_() {
+  const p = PropertiesService.getScriptProperties();
+  let s = p.getProperty('SEGREDO_SENHA');
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('SEGREDO_SENHA', s); }
+  return s;
+}
+function fechada_(v) { return /^##[0-9a-f]{12}\.[\w-]{43}(\.[\w-]{43})?##$/.test(String(v)); }
+function base64_(b) { return Utilities.base64EncodeWebSafe(b).replace(/=+$/, ''); }
+function codigoSenha_(sal, senha) { return base64_(Utilities.computeHmacSha256Signature(sal + '|' + senha, segredoSenha_(), Utilities.Charset.UTF_8)); }
+function fecha_(senha) {
+  const sal = Utilities.getUuid().replace(/-/g, '').slice(0, 12);
+  return '##' + sal + '.' + codigoSenha_(sal, String(senha)) + '##';
+}
+/** Compara a senha digitada com a da planilha (embaralhada ou recém-digitada na KEY). */
+function senhaCerta_(guardada, digitada) {
+  guardada = String(guardada || ''); digitada = String(digitada || '');
+  if (!guardada || !digitada) return false;
+  if (!fechada_(guardada)) return guardada === digitada;
+  const p = guardada.slice(2, -2).split('.');
+  return codigoSenha_(p[0], digitada) === p[1];
+}
+/** Embaralha as senhas que ainda estão legíveis na coluna. Chame sempre com a trava ligada. */
+function fechaTodas_(sh, col) {
+  const n = sh.getLastRow() - 1;
+  if (n < 1) return 0;
+  const rg = sh.getRange(2, col, n, 1), v = rg.getValues();
+  let k = 0;
+  v.forEach(function (l) { const s = String(l[0]).trim(); if (s && !fechada_(s)) { l[0] = fecha_(s); k++; } });
+  if (k) rg.setNumberFormat('@').setValues(v);
+  return k;
 }

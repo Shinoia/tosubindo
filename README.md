@@ -15,8 +15,8 @@ HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 ## Ligar à planilha
 
 1. Na planilha: Extensões → Apps Script, cole `apps-script/Codigo.gs`, salve e rode **executar**.
-2. Digite as senhas na aba KEY, coluna B.
+2. Digite as senhas na aba KEY, coluna B, e rode `executar`: elas ficam embaralhadas entre `##`.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0017-0001
+Versão: 0017-0002
