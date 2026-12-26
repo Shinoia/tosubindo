@@ -4,7 +4,7 @@
  * doGet e doPost precisam ter esse nome para o app da web funcionar.
  * As senhas são digitadas direto na aba KEY. Nunca escreva senha neste código: o repositório é público.
  */
-const VERSAO_PLANILHA = '0002';
+const VERSAO_PLANILHA = '0003';
 const PRIMEIRA_USER = 21; // logins USER ficam abaixo da linha 20
 const PERFIS = ['SUPREME', 'ADMIN', 'USER'];
 const ABAS = {
@@ -14,10 +14,14 @@ const ABAS = {
   KEY: ['Usuário', 'Senha', 'Perfil', 'Celular', 'Criado em', 'Último acesso'],
   SITES: ['ID', 'Nome', 'Frase', 'Link', 'No ar'],
   AVISO: ['Aviso no topo do site'],
+  CONTATO: ['Data/hora', 'Site', 'Nome', 'E-mail', 'Telefone', 'Mensagem'],
 };
+// Sites que mandam a janela Contato para esta planilha. O nome antes do @ é a chave: shino@estudaevai.com.br
+const CONTATOS = { estudaevai: 'Estuda e Vai', shino: 'Shino', sabichando: 'Sabichando' };
 
 /** Única função do menu EXECUTAR: cria o que faltar e arruma o visual. */
 function executar() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL); // pede as permissões que faltarem
   const ss = SpreadsheetApp.getActive();
   Object.keys(ABAS).forEach((nome) => {
     const sh = aba_(ss, nome);
@@ -29,6 +33,9 @@ function executar() {
     estilo_(sh.getRange(1, 1, Math.max(2, sh.getLastRow()), ABAS[nome].length), false);
     estilo_(sh.getRange(1, 1, 1, ABAS[nome].length), true);
   });
+  const em = testaEmail_();
+  ss.toast(em, 'Estuda e Vai', 10);
+  Logger.log(em);
 }
 
 function aba_(ss, nome) {
@@ -64,11 +71,31 @@ function doGet() {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return resposta_({ ok: false, erro: 'Pedido inválido.' }); }
-  const f = d && d.acao === 'login' ? login_ : d && d.acao === 'painel' ? painel_ : null;
+  const f = d && d.acao === 'login' ? login_ : d && d.acao === 'painel' ? painel_ : d && d.acao === 'contato' ? contato_ : null;
   if (!f) return resposta_({ ok: false, erro: 'Pedido inválido.' });
   const trava = LockService.getScriptLock();
   try { trava.waitLock(20000); } catch (err) { return resposta_({ ok: false, erro: 'Muita gente agora. Tente de novo.' }); }
   try { return resposta_(f(SpreadsheetApp.getActive(), d)); } catch (err) { console.error(err); return resposta_({ ok: false, erro: 'Não deu certo. Tente de novo.' }); } finally { trava.releaseLock(); }
+}
+
+/** Janela Contato do Estuda e Vai, Shino e Sabichando: entra no topo da aba CONTATO e avisa por e-mail. */
+function contato_(ss, d) {
+  if (d.site) return { ok: true, enviado: true }; // campo escondido preenchido = robô
+  const nome = String(d.nome || '').trim().slice(0, 80), email = String(d.email || '').trim().slice(0, 80);
+  const tel = String(d.telefone || '').trim().slice(0, 20), msg = String(d.mensagem || '').trim().slice(0, 2000);
+  const de = Object.keys(CONTATOS).indexOf(d.de) >= 0 ? d.de : 'estudaevai';
+  if (nome.length < 3) return { ok: false, erro: 'Informe seu nome.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, erro: 'E-mail inválido.' };
+  if (tel && !/^\(\d{2}\)\d{3}\.\d{3}\.\d{3}$/.test(tel)) return { ok: false, erro: 'Telefone no formato (xx)xxx.xxx.xxx.' };
+  if (msg.length < 5) return { ok: false, erro: 'Escreva sua mensagem.' };
+  const c = CacheService.getScriptCache(), n = Number(c.get('contatos') || 0);
+  if (n >= 20) return { ok: false, erro: 'Recebemos muitas mensagens agora. Tente de novo em uma hora.' };
+  c.put('contatos', String(n + 1), 3600);
+  const sh = aba_(ss, 'CONTATO');
+  sh.insertRowBefore(2);
+  const rg = sh.getRange(2, 1, 1, 6); estilo_(rg, false); rg.setNumberFormat('@').setValues([[agora_(), CONTATOS[de], nome, email, tel, msg]]); // texto puro: não vira fórmula
+  avisaPorEmail_(de, CONTATOS[de] + ': mensagem de ' + nome, email, 'Site: ' + CONTATOS[de] + '\n' + 'Nome: ' + nome + '\nE-mail: ' + email + '\nTelefone: ' + (tel || 'não informou') + '\n\n' + msg + '\n\nEstá na aba CONTATO: ' + ss.getUrl());
+  return { ok: true, enviado: true };
 }
 
 /** Login (aba KEY). 5 erros seguidos travam o usuário por 15 minutos. */
@@ -190,4 +217,54 @@ function fechaTodas_(sh, col) {
   v.forEach(function (l) { const s = String(l[0]).trim(); if (s && !fechada_(s)) { l[0] = fecha_(s); k++; } });
   if (k) rg.setNumberFormat('@').setValues(v);
   return k;
+}
+
+// ================= ENVIO DE E-MAIL =================
+/* Os e-mails para visitantes saem do endereço de cada site (lista CONTATOS), pelo Resend.
+   A chave fica em Configurações do projeto > Propriedades do script, com o nome RESEND_KEY. Nunca escreva a chave aqui no código.
+   Sem a chave, o envio continua saindo pela conta Google dona da planilha. */
+function chaveEmail_() { return String(PropertiesService.getScriptProperties().getProperty('RESEND_KEY') || '').trim(); }
+function mandaEmail_(para, assunto, corpo, responder, de) {
+  de = CONTATOS[de] ? de : 'estudaevai';
+  const chave = chaveEmail_();
+  if (!chave) {
+    if (MailApp.getRemainingDailyQuota() < 1) throw new Error('Limite diário de e-mails atingido. Tente amanhã.');
+    MailApp.sendEmail(para, assunto, corpo, { name: CONTATOS[de] });
+    return;
+  }
+  const r = UrlFetchApp.fetch('https://api.resend.com/emails', { method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + chave }, muteHttpExceptions: true,
+    payload: JSON.stringify({ from: CONTATOS[de] + ' <' + de + '@estudaevai.com.br>', to: [String(para)], reply_to: responder || 'contato@estudaevai.com.br', subject: assunto, text: corpo }) });
+  const c = r.getResponseCode();
+  if (c >= 200 && c < 300) return;
+  console.error('Resend ' + c + ': ' + r.getContentText().slice(0, 300)); // aparece em Execuções
+  throw new Error(c === 429 ? 'Limite de e-mails atingido. Tente mais tarde.' : 'Não foi possível enviar o e-mail agora. Tente mais tarde.');
+}
+/** Aviso de mensagem do site: sai do endereço do site e chega em contato@. "Responder" vai direto para a pessoa.
+    Até 15 por dia pelo Resend, para sobrar limite para as senhas; depois disso, ou sem a chave, vai pela conta Google. A mensagem já está na planilha. */
+function avisaPorEmail_(de, assunto, email, corpo) {
+  assunto = String(assunto).replace(/\s+/g, ' ').slice(0, 150);
+  const resp = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '')) ? String(email) : '';
+  if (!resp) corpo += '\n\nA pessoa não deixou e-mail. Não use Responder: chame pelo telefone.';
+  const p = PropertiesService.getScriptProperties(), hoje = Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'yyyy-MM-dd');
+  const v = String(p.getProperty('AVISOS_DIA') || '').split('|'), n = v[0] === hoje ? Number(v[1]) : 0;
+  if (chaveEmail_() && n < 15) {
+    try { mandaEmail_('contato@estudaevai.com.br', assunto, corpo, resp, de); p.setProperty('AVISOS_DIA', hoje + '|' + (n + 1)); return; } catch (e) { console.warn('aviso: ' + e.message); }
+  }
+  try {
+    const m = { to: Session.getEffectiveUser().getEmail(), subject: assunto, body: corpo, name: CONTATOS[de] };
+    if (resp) m.replyTo = resp;
+    MailApp.sendEmail(m);
+  } catch (e) { console.warn('aviso: ' + e.message); }
+}
+/** No Executar: manda um e-mail de teste para o dono da planilha, só uma vez para cada chave. */
+function testaEmail_() {
+  const p = PropertiesService.getScriptProperties(), chave = chaveEmail_();
+  if (!chave) return 'E-mail: falta a propriedade RESEND_KEY.';
+  if (p.getProperty('RESEND_TESTE') === chave.slice(-4)) return 'E-mail: OK.';
+  try {
+    const eu = Session.getEffectiveUser().getEmail();
+    mandaEmail_(eu, 'Estuda e Vai: teste de e-mail', 'Funcionou! Os e-mails do Estuda e Vai agora saem de estudaevai@estudaevai.com.br.');
+    p.setProperty('RESEND_TESTE', chave.slice(-4));
+    return 'E-mail: teste enviado para ' + eu + '.';
+  } catch (e) { return 'E-mail: ERRO. ' + e.message + ' Confira a RESEND_KEY.'; }
 }

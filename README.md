@@ -8,6 +8,7 @@ HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 | `sobre-nos.html` | Página Sobre nós: resumo de cada site |
 | `hub.js` | Caminhos entre os sites (lista `METAS`) |
 | `painel.html`, `painel.js` | Login da equipe |
+| `contato.js` | Janela Contato (Shino e Sabichando usam uma cópia) |
 | `comum.js` | Versão e `API_URL` |
 | `apps-script/Codigo.gs` | Script da planilha |
 | `og-logo-2.jpg` | Imagem ao enviar o link |
@@ -19,4 +20,4 @@ HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0017-0002
+Versão: 0018-0003
