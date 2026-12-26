@@ -73,6 +73,7 @@ label.caixa{display:flex;gap:10px;align-items:center}label.caixa input{width:22p
 .linha{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 details{background:#fff;padding:12px 16px;margin:8px 0}summary{cursor:pointer;font-weight:700;padding:6px 0}
 @media(max-width:900px){
+body .ac-b{top:auto;bottom:18px}/* não cobre a pergunta */
 .topo{flex-wrap:wrap}.pergunta{padding:0 0 26px}.metas{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metas button{padding:9px 8px;min-height:48px}
 .recado{padding:20px 0 0;max-width:62ch}
 .escada{display:block;padding-bottom:0}
