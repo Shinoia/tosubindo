@@ -6,7 +6,7 @@ HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 |---|---|
 | `index.html`, `estilo.css` | A escada com os 4 sites |
 | `sobre-nos.html` | Página Sobre nós: resumo de cada site |
-| `hub.js` | Caminhos entre os sites (lista `METAS`) |
+| `hub.js` | A escada muda conforme a escolha (lista `METAS`). Link direto: `/#escola`, `/#faculdade`, `/#concurso`, `/#emprego`, `/#idioma` |
 | `painel.html`, `painel.js` | Login da equipe |
 | `contato.js` | Janela Contato (Shino e Sabichando usam uma cópia) |
 | `acesso.js` | Botão ♿ com VLibras (os outros sites usam uma cópia) |
@@ -21,4 +21,4 @@ HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0019-0003
+Versão: 0020-0003
