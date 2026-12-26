@@ -87,3 +87,4 @@ body .ac-b{top:auto;bottom:18px}/* não cobre a pergunta */
 }
 @media(max-width:1250px){.mais{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.mais{grid-template-columns:1fr}}
+@media(min-width:901px) and (max-width:1500px){body:has(#metas) .w{width:min(1240px,100% - 112px)}}/* espaço do botão ♿ */
