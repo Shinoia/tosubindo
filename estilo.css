@@ -43,9 +43,12 @@ button[aria-pressed=true],button.cheio{background:var(--tinta);color:#fff}
 .rota h3{font-size:1.35rem}
 .rota p{margin:4px 0 6px}
 .rota a{font-weight:700;display:inline-block;padding:6px 0}
+.recado{max-width:62ch;margin:0 0 20px;padding:16px 18px;border:2px solid var(--tinta)}.recado a{font-weight:700}
 .nota{max-width:62ch;margin:20px 0 0}
 footer{padding:26px 0;font-size:1rem}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+.comeco{display:inline-block;margin-top:22px;padding:14px 22px;background:var(--tinta);color:#fff;font-weight:700;text-decoration:none}.topo a.comeco{margin:0;padding:12px 20px}.so-celular{display:none}
+.faixa{font-size:1.6rem;font-weight:800;padding:32px 0 14px}
 /* menu abaixo da escada */
 .mais{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:4px}
 .mais a{text-decoration:none;padding:16px;display:flex;align-items:center;gap:14px}
@@ -73,6 +76,7 @@ label.caixa{display:flex;gap:10px;align-items:center}label.caixa input{width:22p
 .linha{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 details{background:#fff;padding:12px 16px;margin:8px 0}summary{cursor:pointer;font-weight:700;padding:6px 0}
 @media(max-width:900px){
+.so-largo{display:none}.so-celular{display:inline-block}.topo{flex-wrap:wrap}
 .escada{display:block;padding-bottom:0}
 .chamada{padding:16px 0 28px}
 .degrau{min-height:0;padding:20px;display:grid;grid-template-columns:56px 1fr;column-gap:16px}

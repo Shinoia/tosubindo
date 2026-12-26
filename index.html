@@ -18,23 +18,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d7e8fa">
 <link rel="icon" href="img/icone.svg">
-<link rel="stylesheet" href="estilo.css?v=0018">
+<link rel="stylesheet" href="estilo.css?v=0019">
 </head>
 <body>
-<header class="w topo"><a class="logo" href="./"><img src="img/icone.svg" alt="">Estuda e Vai</a><a href="#rota">Por onde começo?</a></header>
+<header class="w topo"><a class="logo" href="./"><img src="img/icone.svg" alt="">Estuda e Vai</a><a class="comeco so-largo" href="#rota">Me ajude a escolher</a></header>
 <main>
 <div class="w"><p class="aviso" id="aviso" hidden></p>
 <div class="escada">
-<div class="chamada"><h1>Suba um degrau por vez</h1><p>Estude, treine, aprenda um idioma e faça seu currículo. Comece por onde quiser.</p></div>
-<a class="degrau volta" data-id="volta" href="https://estudalegal.com.br/"><img src="img/volta.png" alt=""><h2>Estuda Legal</h2><p>Da 1ª série ao fim do ensino médio.</p><b>Voltar a estudar</b></a>
-<a class="degrau gabarito" data-id="gabarito" href="https://bateugabarito.com.br/concursos/"><img src="img/gabarito.png" alt=""><h2>Bateu Gabarito</h2><p>Questões que caíram no ENEM, em vestibulares e concursos.</p><b>Treinar com Concursos</b></a>
-<a class="degrau nobusao" data-id="nobusao" href="https://nobusao.com.br/"><img src="img/nobusao.png" alt=""><h2>Nobusão</h2><p>Curso de idiomas gratuito, um pouco por dia, pelo celular.</p><b>Aprender um idioma</b></a>
-<a class="degrau contratado" data-id="contratado" href="https://curriculodez.com.br/"><img src="img/contratado.png" alt=""><h2>Currículo DEZ</h2><p>Conte o que estudou e já fez. Saia com o currículo em PDF ou Word.</p><b>Fazer meu currículo</b></a>
+<div class="chamada"><h1>Suba um degrau por vez</h1><p>Grátis, para quem parou de estudar e quer voltar. Comece por onde quiser.</p><a class="comeco so-celular" href="#rota">Me ajude a escolher</a></div>
+<a class="degrau volta" data-id="volta" href="https://estudalegal.com.br/"><img src="img/volta.png" alt=""><h2>Estuda Legal</h2><p>Da 1ª série ao fim do ensino médio. Grátis, para quem parou de estudar.</p><b>Voltar a estudar</b></a>
+<a class="degrau gabarito" data-id="gabarito" href="https://bateugabarito.com.br/concursos/"><img src="img/gabarito.png" alt=""><h2>Bateu Gabarito</h2><p>Questões que caíram no ENEM, em vestibulares e concursos. Comece grátis.</p><b>Treinar com Concursos</b></a>
+<a class="degrau nobusao" data-id="nobusao" href="https://nobusao.com.br/"><img src="img/nobusao.png" alt=""><h2>Nobusão</h2><p>Curso de idiomas grátis, um pouco por dia, pelo celular.</p><b>Aprender um idioma</b></a>
+<a class="degrau contratado" data-id="contratado" href="https://curriculodez.com.br/"><img src="img/contratado.png" alt=""><h2>Currículo DEZ</h2><p>Conte o que estudou e já fez. Saia com o currículo grátis, em PDF ou Word.</p><b>Fazer meu currículo</b></a>
 </div>
-<nav class="mais" aria-label="Mais sites">
-<a class="m1" data-id="shino" href="https://shino.com.br/"><img src="img/menu-shino.svg" alt="" width="73" height="70"><div><h2>Shino</h2><p>Seus textos por 30 dias em qualquer aparelho.</p></div></a>
-<a class="m2" data-id="sabichando" href="https://sabichando.com.br/"><img src="img/menu-sabichando.svg" alt="" width="73" height="70"><div><h2>Sabichando</h2><p>Jogos e quiz para descansar aprendendo.</p></div></a>
-<a class="m3" data-id="paizao" href="https://ajudapaizao.com.br/"><img src="img/menu-paizao.svg" alt="" width="73" height="70"><div><h2>Ajuda Paizão</h2><p>Dúvida com impressora 3D? Aqui tem ajuda.</p></div></a>
+<h2 class="faixa" id="faixa">Mais ajuda, também grátis</h2>
+<nav class="mais" aria-labelledby="faixa">
+<a class="m1" data-id="shino" href="https://shino.com.br/"><img src="img/menu-shino.svg" alt="" width="73" height="70"><div><h2>Shino</h2><p>Guarde uma dúvida e abra em outro aparelho.</p></div></a>
+<a class="m2" data-id="sabichando" href="https://sabichando.com.br/"><img src="img/menu-sabichando.svg" alt="" width="73" height="70"><div><h2>Sabichando</h2><p>Jogos e quiz para treinar a cabeça sem pressa.</p></div></a>
+<a class="m3" data-id="paizao" href="https://ajudapaizao.com.br/"><img src="img/menu-paizao.svg" alt="" width="73" height="70"><div><h2>Ajuda Paizão</h2><p>Quer ganhar com 3D? Tire suas dúvidas.</p></div></a>
 <a class="m4" href="sobre-nos.html"><img src="img/menu-estudaevai.svg" alt="" width="73" height="70"><div><h2>Sobre nós</h2><p>Todos os sites, com um resumo de cada.</p></div></a>
 </nav>
 </div>
@@ -42,13 +43,15 @@
 <h2>O que você quer agora?</h2>
 <div class="metas" id="metas"></div>
 <ol class="rota" id="lista" aria-live="polite"></ol>
+<p class="recado" id="recado" hidden></p>
 <noscript><p>Escolha um dos sites acima.</p></noscript>
 <p class="nota">Cada site tem a própria conta. O cadastro feito em um não vale nos outros.</p>
 </div></section>
 </main>
 <footer><div class="w"><span>Só guardamos o que você escreve no Contato, para responder. <a href="#" data-contato>Contato</a> · <a href="painel.html">Equipe</a></span><span id="versao"></span></div></footer>
-<script src="comum.js?v=0018"></script>
-<script src="contato.js?v=0018" data-api="https://script.google.com/macros/s/AKfycbxcN0sH6IUVhfMzvDE4_c5l0xKww_cpsIOqAyrruzUzvbE6OHnQixDCsWig4y9lzNWGkA/exec" data-site="estudaevai" data-fundo="#fff" data-texto="#14233b" data-cor="#1c3f94" data-cor-texto="#fff"></script>
-<script src="hub.js?v=0018"></script>
+<script src="comum.js?v=0019"></script>
+<script src="acesso.js?v=0019" data-contraste="&amp; body{background:#000;color:#fff}&amp;{--tinta:#fff;--ceu:#000}&amp; .degrau,&amp; .mais a,&amp; .placa{background:#000;color:#fff;border:3px solid #fff}&amp; .baixo,&amp; .ficha,&amp; .aviso,&amp; details{background:#000;color:#fff}&amp; .ficha{border:2px solid #fff}&amp; .degrau b,&amp; .rota a,&amp; footer a,&amp; .nota a,&amp; .topo a:not(.logo){color:#ffd400}&amp; .metas button,&amp; .comeco{background:#000;color:#fff;border-color:#fff}&amp; .metas button[aria-pressed=true],&amp; .comeco{background:#ffd400;color:#000}&amp; .rota li::before{background:#fff}&amp; input,&amp; select,&amp; textarea{background:#000;color:#fff}"></script>
+<script src="contato.js?v=0019" data-api="https://script.google.com/macros/s/AKfycbxcN0sH6IUVhfMzvDE4_c5l0xKww_cpsIOqAyrruzUzvbE6OHnQixDCsWig4y9lzNWGkA/exec" data-site="estudaevai" data-fundo="#fff" data-texto="#14233b" data-cor="#1c3f94" data-cor-texto="#fff"></script>
+<script src="hub.js?v=0019"></script>
 </body>
 </html>
