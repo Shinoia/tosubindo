@@ -88,3 +88,6 @@ body .ac-b{top:auto;bottom:18px}/* não cobre a pergunta */
 @media(max-width:1250px){.mais{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.mais{grid-template-columns:1fr}}
 @media(min-width:901px) and (max-width:1500px){body:has(#metas) .w{width:min(1240px,100% - 112px)}}/* espaço do botão ♿ */
+
+/* versão no rodapé: pequena e discreta, igual em todos os sites */
+#versao{font:400 7px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:.04em!important;color:inherit!important;opacity:.35!important}
