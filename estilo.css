@@ -64,6 +64,11 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px
 .placa{padding:22px;text-decoration:none}.placa img{width:56px;height:56px;border-radius:50%}.placa h2{font-size:1.5rem;margin-top:12px}
 .placa:hover h2{text-decoration:underline;text-underline-offset:4px}.placa:focus-visible{outline-offset:-6px;outline-color:currentColor}
 .ficha p{margin:0;padding:22px 28px;align-self:center;font-size:1.15rem;max-width:62ch}
+/* inscrições */
+.esc{max-width:320px}.sobre .grupo h2{font-size:1.5rem;margin:36px 0 8px}
+.insc{grid-template-columns:200px 1fr}.insc .quando{background:var(--tinta);color:#fff;align-self:stretch;padding:22px;font-size:1rem}
+.quando b{display:block;font:800 1.5rem/1.1 Bricolage,Arial,sans-serif;margin-bottom:6px}
+.insc>div{padding:22px 28px}.insc h3{font-size:1.35rem}.insc>div p{padding:0;margin:8px 0 0;font-size:1.05rem}.insc .lugar{margin-top:4px;font-weight:700}
 /* painel */
 .painel{padding:24px 0 64px;max-width:820px}
 .painel h1{font-size:2.4rem}.painel h2{font-size:1.5rem;margin:32px 0 12px}
@@ -83,7 +88,7 @@ body .ac-b{top:auto;bottom:18px}/* não cobre a pergunta */
 .degrau h2{margin:0 0 4px;font-size:1.5rem}.degrau p{margin:0 0 10px}.degrau b{justify-self:start}
 .logo{font-size:1.3rem}.degrau,.contratado{margin-right:0}.degrau[data-lugar="1"]{margin-right:48px}.degrau[data-lugar="2"]{margin-right:32px}.degrau[data-lugar="3"]{margin-right:16px}
 .mais{padding-top:20px}
-.ficha{grid-template-columns:1fr}.placa{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:center;padding:16px 20px}.placa h2{margin:0}.ficha p{padding:18px 20px;font-size:1.05rem}
+.ficha{grid-template-columns:1fr}.insc .quando{padding:14px 20px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.quando b{margin:0}.insc>div{padding:18px 20px}.placa{display:grid;grid-template-columns:56px 1fr;column-gap:14px;align-items:center;padding:16px 20px}.placa h2{margin:0}.ficha p{padding:18px 20px;font-size:1.05rem}
 }
 @media(max-width:1250px){.mais{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.mais{grid-template-columns:1fr}}

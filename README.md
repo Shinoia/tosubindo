@@ -21,4 +21,4 @@ HUB que liga Estuda Legal, Bateu Gabarito, Nobusão e Currículo DEZ.
 3. Implantar → Nova implantação → App da Web → executar como **Eu**, acesso **Qualquer pessoa**.
 4. Cole a URL terminada em `/exec` em `API_URL`, no `comum.js`.
 
-Versão: 0024-0003
+Versão: 0025-0003
