@@ -56,7 +56,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px
 .mais a:focus-visible{outline-offset:-6px;outline-color:currentColor}
 /* cada site na cor dele */
 .c-volta{--b:var(--volta);--t:#fff}.c-gabarito{--b:var(--gabarito);--t:#fff}.c-nobusao{--b:var(--nobusao);--t:#111}.c-contratado{--b:var(--contratado);--t:#fff}
-.m1,.c-shino{--b:#fafafa;--t:#111}.m2,.c-sabichando{--b:#c2410c;--t:#fff}.m3,.c-paizao{--b:#b8f5d0;--t:#0a0a0a}.c-qualfio{--b:#16191d;--t:#ff7a29}.m4{--b:var(--tinta);--t:#fff}
+.m1,.c-shino{--b:#fafafa;--t:#111}.m2,.c-sabichando{--b:#c2410c;--t:#fff}.m3,.c-paizao{--b:#b8f5d0;--t:#0a0a0a}.c-qualdireito{--b:#1b2347;--t:#ffd23f}.c-qualfio{--b:#16191d;--t:#ff7a29}.m4{--b:var(--tinta);--t:#fff}
 .mais a,.placa{background:var(--b);color:var(--t)}
 .sobre{padding:24px 0 72px;max-width:980px}.sobre h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.03em}
 .sobre>p{max-width:62ch}.sobre>h2{font-size:1.5rem;margin:40px 0 8px}
