@@ -1,28 +1,27 @@
 /* Estuda e Vai — a escada muda conforme o que a pessoa quer */
 'use strict';
 {
-  const G = 'https://bateugabarito.com.br/', N = 'https://nobusao.com.br/';
   // Cada objetivo: [endereço (#), nome do botão, degraus, recado]
-  // Cada degrau: [site, texto, texto do link, endereço direto (vazio = o link normal do site)]
+  // Cada degrau: [site, texto, texto do link]. Todo link abre a página inicial do site.
   // Para mudar quais degraus aparecem, edite só esta lista. A ordem na tela é sempre a do index.html.
   const METAS = [
     ['', 'Ver tudo', null, ''],
     ['escola', 'Terminar a escola', [
       ['volta', 'Siga as lições da série em que você parou até o fim do ensino médio.', 'Abrir as lições'],
-      ['gabarito', 'Teste o que aprendeu com questões de provas de verdade.', 'Treinar com o ENEM', G + 'enem/'],
+      ['gabarito', 'Teste o que aprendeu com questões de provas de verdade.', 'Treinar com questões'],
       ['contratado', 'Coloque seus estudos no currículo.', 'Fazer meu currículo']],
       'Estes sites ajudam a estudar, mas não dão diploma. O certificado vem do <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/encceja">Encceja</a>, prova gratuita do governo, ou da EJA, a escola para adultos.'],
     ['faculdade', 'Entrar na faculdade', [
       ['volta', 'Reveja a matéria e treine redação com nota.', 'Rever a matéria'],
-      ['gabarito', 'Responda questões que já caíram no ENEM. Tem também FUVEST e UNICAMP.', 'Treinar com o ENEM', G + 'enem/']],
+      ['gabarito', 'Responda questões que já caíram no ENEM. Tem também FUVEST e UNICAMP.', 'Treinar com questões']],
       'Fez o ENEM? A nota vale para o Sisu (faculdade pública), o Prouni (bolsa em faculdade particular) e o Fies (pagar depois). A inscrição é grátis, no <a href="https://acessounico.mec.gov.br/">portal do MEC</a>.'],
     ['concurso', 'Passar em concurso', [
       ['volta', 'Reforce a base de português e matemática.', 'Reforçar a base'],
-      ['gabarito', 'Escolha seu estado e responda provas de concursos.', 'Ver concursos', G + 'concursos/']],
+      ['gabarito', 'Abra Concursos, escolha seu estado e responda provas de verdade.', 'Treinar com questões']],
       'Cada concurso pede uma escolaridade. Confira no edital antes de pagar a inscrição.'],
     ['emprego', 'Conseguir um emprego', [
       ['volta', 'Não terminou a escola? Retome os estudos.', 'Voltar a estudar'],
-      ['nobusao', 'Comece o inglês, que muitas vagas pedem.', 'Aprender inglês', N + 'ingles/'],
+      ['nobusao', 'Comece o inglês, que muitas vagas pedem.', 'Aprender inglês'],
       ['contratado', 'Monte o currículo e compare com a vaga.', 'Fazer meu currículo']],
       'Tem pressa? Comece pelo currículo: fica pronto hoje, sem cadastro.'],
     ['idioma', 'Falar outro idioma', [
@@ -40,7 +39,7 @@
       const i = ver.indexOf(a), p = (m[2] || []).find((x) => x[0] === a.dataset.id), b = base[a.dataset.id];
       a.hidden = i < 0;
       if (i >= 0) a.dataset.lugar = 4 - ver.length + i + 1; // o último degrau fica sempre no alto, à direita
-      $('p', a).textContent = p ? p[1] : b[0]; $('b', a).textContent = p ? p[2] : b[1]; a.href = (p && p[3]) || b[2];
+      $('p', a).textContent = p ? p[1] : b[0]; $('b', a).textContent = p ? p[2] : b[1]; a.href = b[2];
     });
     $('.escada').dataset.n = ver.length;
     $('#recado').innerHTML = m[3]; $('#recado').hidden = !m[3] || ver.length > 3;
